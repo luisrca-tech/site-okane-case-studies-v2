@@ -1,4 +1,4 @@
-.next-wrap { position: relative; height: calc(160svh); }
+.next-wrap { position: relative; margin-top: 14px; height: calc(160svh); }
 .next-wrap .next { position: sticky; top: 0px; height: 100svh; min-height: 0px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; color: var(--white); text-decoration: none; }
 .next-wrap .next .hero-bg { transform: scale(calc(1 + var(--np,0) * .06)); transform-origin: 50% 50%; will-change: transform; }
 .next-wrap .next h2 { font-family: var(--serif); font-weight: 400; font-size: 64px; line-height: 1.05; letter-spacing: -0.03em; margin: 0px; text-wrap: balance; }
@@ -6,11 +6,12 @@
 .next-hint b { font-weight: 400; color: rgb(255, 255, 255); }
 .next-bar { flex: 1 1 0%; height: 2px; background: rgba(255, 255, 255, 0.3); position: relative; display: block; }
 .next-bar b { position: absolute; left: 0px; top: 0px; bottom: 0px; width: calc(var(--np,0) * 100%); background: rgb(255, 255, 255); }
+@media (max-width: 1040px) { .next-wrap { margin-top: 34px; } }
 @media (max-width: 1040px) { .next-wrap .next h2 { font-size: 48px; } }
 @media (max-width: 640px) { .next-wrap .next h2 { font-size: 40px; } }
 @media (prefers-reduced-motion: reduce) { .next-wrap .next .hero-bg { transform: none; } }
 .nx-eb { margin: 0px 0px 20px; font-size: 12px; line-height: 1.5; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.92); }
-.nx-eb::before { content: ""; display: inline-block; width: 32px; height: 1px; background: rgb(255, 255, 255); vertical-align: middle; margin-right: 14px; }
+.nx-eb::before { content: ""; display: inline-block; width: 32px; height: 1px; background: rgb(255, 255, 255); vertical-align: middle; margin-right: 14px; box-sizing: content-box; }
 .next-hint .nx-k { white-space: nowrap; }
 .next-hint .nx-go { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0px 16px; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 8px; color: rgb(255, 255, 255); transition: background 0.25s, color 0.25s; }
 .next-hint .nx-go em { font-style: normal; display: inline-block; transition: transform 0.25s; }
