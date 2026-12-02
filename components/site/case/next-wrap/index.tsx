@@ -40,7 +40,7 @@ export default function SecaoNextWrap({ item }: { item: ItemCase }) {
         <div className="hero-shade" />
         <div className="hero-txt wrap">
           <div className="hero-l">
-            <p className="nx-eb">Up next · Case {n} / {total}</p>
+            <p className="nx-eb">{`Up next · Case ${n} / ${total}`}</p>
             <h2>{nome}</h2>
           </div>
           <p className="hero-cap">{prox.campos.hero_hero_txt_hero_cap}</p>
