@@ -58,7 +58,10 @@ export default function Header({ item }: { item: ItemCase }) {
         </Link>
         <MobileMenu
           className="ic"
-          links={nav.map((l) => ({ href: l.href, rotulo: l.texto }))}
+          links={nav.map((l) => ({
+            href: l.href === '#' ? '/case/riva' : l.href,
+            rotulo: l.texto,
+          }))}
         />
       </div>
     </header>
