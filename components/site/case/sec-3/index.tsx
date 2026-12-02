@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { DragRail } from '@/components/naranja/DragRail'
 import type { ItemCase } from '@/lib/site/colecoes/case'
 import './sec-3.css'
@@ -11,6 +11,12 @@ const TAG: Record<string, string> = { 'Perfect Renders': 'tag-renders', 'Bluepri
 const Plus = () => (
   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
     <path d="M8 3v10M3 8h10" />
+  </svg>
+)
+
+const Check = () => (
+  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M3 8.5l3.5 3.5L13 4.5" />
   </svg>
 )
 
@@ -25,6 +31,7 @@ export default function SecaoSec3({ item }: { item: ItemCase }) {
       preco: s[`wrap_shop_rail_sc_${i}_sc_row_div_price`],
     })
   const btn = s.wrap_sec_h_btn
+  const [added, setAdded] = useState<Record<number, boolean>>({})
 
   useEffect(() => {
     const w = raiz.current
@@ -65,7 +72,16 @@ export default function SecaoSec3({ item }: { item: ItemCase }) {
         <div className="sec-h">
           <h2 className="serif-l">{s.wrap_sec_h_serif_l}</h2>
           <p>{s.wrap_sec_h_p}</p>
-          <a href={btn.href} className="btn btn-y push">{btn.texto}</a>
+          <a
+            href={btn.href}
+            className="btn btn-y push"
+            onClick={(e) => {
+              e.preventDefault()
+              setAdded(Object.fromEntries(cards.map((_, i) => [i, true])))
+            }}
+          >
+            {cards.length > 0 && cards.every((_, i) => added[i]) ? 'Added to cart' : btn.texto}
+          </a>
         </div>
         <DragRail rotulo="Products from this project" className="shop-rail">
           {cards.map((c, i) => (
@@ -84,7 +100,14 @@ export default function SecaoSec3({ item }: { item: ItemCase }) {
                   <h5>{c.nome}</h5>
                   <span className="price">{c.preco}</span>
                 </div>
-                <button className="sq" aria-label={`Add ${c.nome} to cart`}><Plus /></button>
+                <button
+                  className="sq"
+                  aria-label={`Add ${c.nome} to cart`}
+                  aria-pressed={!!added[i]}
+                  onClick={() => setAdded((a) => ({ ...a, [i]: !a[i] }))}
+                >
+                  {added[i] ? <Check /> : <Plus />}
+                </button>
               </div>
             </article>
           ))}
