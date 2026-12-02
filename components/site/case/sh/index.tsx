@@ -1,10 +1,6 @@
+import Header from '@/components/site/layout/header'
 import type { ItemCase } from '@/lib/site/colecoes/case'
 
-/**
- * Unit `case-sh`: section `sh` of every item of `case`. Generated stub:
- * the PORT replaces it with the ported section and renders every item-specific value from
- * `item.campos` (texts, images, links), never from text written here.
- */
-export default function SecaoSh(_: { item: ItemCase }) {
-  return null
+export default function SecaoSh({ item }: { item: ItemCase }) {
+  return <Header item={item} />
 }
