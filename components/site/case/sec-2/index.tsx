@@ -1,10 +1,29 @@
 import type { ItemCase } from '@/lib/site/colecoes/case'
+import './sec-2.css'
 
-/**
- * Unit `case-sec-2`: section `sec-2` of every item of `case`. Generated stub:
- * the PORT replaces it with the ported section and renders every item-specific value from
- * `item.campos` (texts, images, links), never from text written here.
- */
-export default function SecaoSec2(_: { item: ItemCase }) {
-  return null
+export default function SecaoSec2({ item }: { item: ItemCase }) {
+  const s = item.campos.sec[1]
+  const stats = [
+    [s.stats_stat_1_b, s.stats_stat_1_span],
+    [s.stats_stat_2_b, s.stats_stat_2_span],
+    [s.stats_stat_3_b, s.stats_stat_3_span],
+    [s.stats_stat_4_b, s.stats_stat_4_span],
+  ].filter(([b]) => b)
+  return (
+    <section className="sec wrap stats-sec">
+      <div className="chap-h">
+        <p className="lbl">{s.chap_h_lbl}</p>
+        <h3>{s.chap_h_h3}</h3>
+        <span className="cnt">{s.chap_h_cnt}</span>
+      </div>
+      <div className="stats" data-n={stats.length}>
+        {stats.map(([b, span], i) => (
+          <div className="stat" key={i}>
+            <b>{b}</b>
+            <span>{span}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
 }
