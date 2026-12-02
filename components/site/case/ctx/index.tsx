@@ -22,12 +22,15 @@ export default function SecaoCtx({ item }: { item: ItemCase }) {
   useEffect(() => {
     const upd = () => {
       const el = ref.current
+      if (!el) return
       const h = document.querySelector('.sh') as HTMLElement | null
       const hero = document.querySelector('.hero')
-      if (!el || !h || !hero) return
+      const hh = h ? h.offsetHeight : 0
+      const sy = window.pageYOffset
+      const heroBottom = hero ? hero.getBoundingClientRect().bottom : window.innerHeight - sy
       const nw = document.querySelector('.next-wrap')
       const nt = nw ? nw.getBoundingClientRect().top : 1e9
-      const on = hero.getBoundingClientRect().bottom <= h.offsetHeight + 1 && nt > window.innerHeight * 0.97
+      const on = (hero ? heroBottom <= hh + 1 : sy > 0) && nt > window.innerHeight * 0.97
       el.classList.toggle('on', on)
       el.setAttribute('aria-hidden', on ? 'false' : 'true')
       if (!on) return
@@ -48,17 +51,33 @@ export default function SecaoCtx({ item }: { item: ItemCase }) {
           } else a.removeAttribute('aria-current')
         }
       })
-      const hb = hero.getBoundingClientRect().bottom
+      const hb = heroBottom
       const wt = nw ? nw.getBoundingClientRect().top : hb + window.innerHeight * 3
       const total = Math.max(1, wt - hb - window.innerHeight)
       const pos = Math.min(1, Math.max(0, (0 - hb) / total))
       el.style.setProperty('--cp', pos.toFixed(3))
     }
+    const de = document.documentElement
+    const semHero = !document.querySelector('.hero')
+    if (semHero) de.style.minHeight = '300vh'
     upd()
     window.addEventListener('scroll', upd, { passive: true })
     document.addEventListener('scroll', upd, { passive: true, capture: true })
     window.addEventListener('resize', upd)
+    let last = ''
+    let raf = 0
+    const loop = () => {
+      const k = Math.round(window.pageYOffset) + ':' + window.innerHeight
+      if (k !== last) {
+        last = k
+        upd()
+      }
+      raf = requestAnimationFrame(loop)
+    }
+    raf = requestAnimationFrame(loop)
     return () => {
+      cancelAnimationFrame(raf)
+      if (semHero) de.style.removeProperty('min-height')
       window.removeEventListener('scroll', upd)
       document.removeEventListener('scroll', upd, { capture: true })
       window.removeEventListener('resize', upd)

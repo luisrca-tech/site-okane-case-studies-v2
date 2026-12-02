@@ -37,6 +37,7 @@ a { color: inherit; }
 @media (max-width: 640px) { .sh-cta { display: none; } }
 :root { --gut: 32px; }
 @media (max-width: 1040px) { :root { --gut: 16px; } }
+.wrap { padding-left: var(--g); padding-right: var(--g); max-width: calc(1728px + 2 * var(--g)); margin-left: auto; margin-right: auto; }
 .sh { padding-left: max(var(--g),calc((100% - 1728px) / 2)); padding-right: max(var(--g),calc((100% - 1728px) / 2)); }
 @media (max-width: 1040px) { :root { --sp: 56px; } }
 :root { --nw-menu-fundo: #fff; --nw-menu-texto: #242424; }
