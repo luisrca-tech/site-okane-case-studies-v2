@@ -2,6 +2,7 @@ import NextLink from 'next/link'
 import type { ComponentProps } from 'react'
 import { MobileMenu } from '@/components/naranja/MobileMenu'
 import type { ItemCase } from '@/lib/site/colecoes/case'
+import { Solido } from './Solido'
 import { Wordmark } from './Wordmark'
 
 function Link({ href, ...r }: ComponentProps<typeof NextLink>) {
@@ -32,6 +33,7 @@ export default function Header({ item }: { item: ItemCase }) {
   const icones = c.sh_sh_r_ic.slice(0, 2).map((i) => i.link)
   return (
     <header className="sh">
+      <Solido />
       <Link href="/" className="sh-logo" aria-label="Okane Marketing home">
         <Wordmark />
       </Link>
