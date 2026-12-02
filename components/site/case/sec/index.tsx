@@ -1,4 +1,5 @@
 import type { ItemCase } from '@/lib/site/colecoes/case'
+import Link from 'next/link'
 import './sec.css'
 import Share from './share'
 
@@ -51,9 +52,9 @@ export default function SecaoSec({ item }: { item: ItemCase }) {
   return (
     <section className="sec s2 wrap">
       <nav className="crumbs2" aria-label="Breadcrumb">
-        <a href="/">{s.crumbs2_a_1?.texto}</a>
+        <Link href="/">{s.crumbs2_a_1?.texto}</Link>
         <span>{s.crumbs2_span}</span>
-        <a href="/">{s.crumbs2_a_2?.texto}</a>
+        <Link href="/">{s.crumbs2_a_2?.texto}</Link>
       </nav>
       <div className="ov">
         <div className="ov-l">
