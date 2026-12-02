@@ -20,7 +20,7 @@ export const site: ConfigSite = {
   "descricao": "Case studies of real estate marketing by Okane: renderings, branding, brochures, videos and websites for Aera, Riva, Block Realty and Nathanson.",
   "idioma": "en",
   "logo": null,
-  "og": null,
+  "og": "/og/compartilhamento.jpg",
   "cores": {
     "fundo": "#ffffff",
     "texto": "#111111",
